@@ -1,0 +1,13 @@
+torch
+torchvision
+timm
+open_clip_torch
+transformers
+scikit-learn
+scipy
+pandas
+pyarrow
+pillow
+imagehash
+huggingface_hub
+matplotlib

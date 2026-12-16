@@ -1,0 +1,1 @@
+{"backbone": "clip_b16", "dim": 512, "params_M": 86.19, "latency_ms": 161.6, "total_s": 19}

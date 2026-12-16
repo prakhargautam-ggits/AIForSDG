@@ -1,0 +1,6 @@
+results/feat*.npy
+results/part*.npy
+data/img/
+data/plantvillage/
+data/plantdoc/
+__pycache__/

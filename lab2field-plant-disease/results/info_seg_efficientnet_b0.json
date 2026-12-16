@@ -1,0 +1,1 @@
+{"backbone": "efficientnet_b0", "dim": 1280, "params_M": 4.01, "latency_ms": 15.9, "total_s": 2}

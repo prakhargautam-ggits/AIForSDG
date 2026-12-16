@@ -1,0 +1,1 @@
+{"backbone": "dinov2_s", "dim": 384, "params_M": 21.63, "latency_ms": 71.4, "total_s": 596}

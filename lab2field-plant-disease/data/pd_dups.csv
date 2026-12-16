@@ -1,0 +1,16 @@
+test,train,dist
+pd_test_0_00012_w.jpg,pd_train_0_00370_w.jpg,0
+pd_test_0_00065_w.jpg,pd_train_0_04007_w.jpg,2
+pd_test_0_00069_w.jpg,pd_train_1_05715_w.jpg,0
+pd_test_0_00157_w.jpg,pd_train_0_02363_w.jpg,0
+pd_test_0_00186_w.jpg,pd_train_0_03040_w.jpg,0
+pd_test_0_00227_w.jpg,pd_train_0_03820_w.jpg,0
+pd_test_0_00266_w.jpg,pd_train_1_04590_w.jpg,0
+pd_test_0_00271_w.jpg,pd_train_1_04644_w.jpg,0
+pd_test_0_00328_w.jpg,pd_train_1_05708_w.jpg,0
+pd_test_0_00328_w.jpg,pd_train_1_06533_w.jpg,0
+pd_test_0_00349_w.jpg,pd_train_1_05875_w.jpg,0
+pd_test_0_00354_w.jpg,pd_train_1_06041_w.jpg,0
+pd_test_0_00356_w.jpg,pd_train_1_06042_w.jpg,0
+pd_test_0_00372_w.jpg,pd_train_1_06617_w.jpg,0
+pd_test_0_00415_w.jpg,pd_train_1_07402_w.jpg,0
