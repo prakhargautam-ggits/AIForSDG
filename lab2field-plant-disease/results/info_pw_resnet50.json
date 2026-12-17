@@ -1,0 +1,1 @@
+{"backbone": "resnet50", "dim": 2048, "params_M": 23.51, "latency_ms": 75.9, "total_s": 125}

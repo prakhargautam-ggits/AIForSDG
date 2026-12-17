@@ -186,3 +186,49 @@ if 'perclass' in R:
 with open(f'{ROOT}/paper/numbers.tex', 'a') as f:
     for k, v in extra2.items(): f.write(f'\\newcommand{{\\{k}}}{{{v}}}\n')
 print(extra2)
+
+# external PlantWild test (results['ext'])
+if 'ext' in R:
+    X = R['ext']; ex = {'NPw': f"{X['n']:,}", 'NPwMin': str(X['n_per_class_min'])}
+    rows3 = []; sds = []; d1s = []; d16s = []; keqs = {}
+    for b in B:
+        o = X[b]; f = o['fewshot']; t = tag[b]
+        fo = [f[f'field|{k}'][0] for k in [1, 2, 4, 8, 16]]; l0 = o['lab']['acc'][0]; keq = '$<$1'
+        for i in range(4):
+            if fo[i] <= l0 <= fo[i + 1]: keq = f"{2 ** (np.log2([1, 2, 4, 8, 16][i]) + (l0 - fo[i]) / (fo[i + 1] - fo[i])):.1f}"
+        keqs[b] = keq
+        d1 = np.array(o['draws']['lab+field_w|1']) - np.array(o['draws']['field|1']); d16 = np.array(o['draws']['lab+field_w|16']) - np.array(o['draws']['field|16'])
+        d1s.append(d1.mean()); d16s.append(d16.mean())
+        sds += [v[1] for v in f.values()]
+        ex[f'Pw{t}Lab'] = p(l0); ex[f'Pw{t}Top'] = p(o['lab']['top3'][0]); ex[f'Pw{t}Full'] = p(o['field_full'])
+        ex[f'Pw{t}Lo'] = p(o['lab']['acc_ci'][0]); ex[f'Pw{t}Hi'] = p(o['lab']['acc_ci'][1])
+        c = lambda m, k: f[f'{m}|{k}'][0]
+        cells = []
+        for k in [1, 16]:
+            a, w = c('field', k), c('lab+field_w', k)
+            cells += [bold(p(a)) if a >= w else p(a), bold(p(w)) if w >= a else p(w)]
+        rows3.append(f"{NAMES[b]} & {p(l0)} & {p(o['lab']['top3'][0])} & " + ' & '.join(cells) + f" & {p(o['field_full'])} & {keq}\\\\")
+    ex['PwDwBMin'] = f"{100 * min(d1s):.1f}"; ex['PwDwBMax'] = f"{100 * max(d1s):.1f}"
+    ex['PwDwQMin'] = f"{100 * min(d16s):.1f}"; ex['PwDwQMax'] = f"{100 * max(d16s):.1f}"
+    ex['PwSdMax'] = f"{100 * max(sds):.1f}"
+    with open(f'{ROOT}/paper/numbers.tex', 'a') as fh:
+        for k, v in ex.items(): fh.write(f'\\newcommand{{\\{k}}}{{{v}}}\n')
+    t3 = r"""\begin{table}[t]
+\centering
+\caption{External test on \NPw{} PlantWild images of the 27 classes (at least \NPwMin{} per class, PlantDoc duplicates removed). Accuracy (\%), means of five (Lab) or ten draws; SD across draws at most \PwSdMax{} points. Field images come from the PlantDoc training split. F: field only; w: PlantVillage + field, class-balanced weights; All PD: complete PlantDoc training split.}
+\label{tab:pw}
+\setlength{\tabcolsep}{2.2pt}
+\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Lab ($k=0$)} & \multicolumn{2}{c}{$k=1$} & \multicolumn{2}{c}{$k=16$} & All & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Encoder & Top-1 & Top-3 & F & w & F & w & PD & $k_{\mathrm{eq}}$\\
+\midrule
+""" + '\n'.join(rows3) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+"""
+    open(f'{ROOT}/paper/table_pw.tex', 'w').write(t3)
+    print(ex)

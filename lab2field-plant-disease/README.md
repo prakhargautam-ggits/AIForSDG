@@ -12,8 +12,9 @@ The images are not redistributed here. Download them from the original sources:
 
 - PlantVillage: Hugging Face dataset `mohanty/PlantVillage` (`data.zip`, `splits/color_{train,test}.txt` leaf-grouped split, segmented images in the same zip)
 - PlantDoc: Hugging Face dataset `agyaatcoder/PlantDoc` (object-detection release with leaf bounding boxes)
+- PlantWild (external test set): Hugging Face dataset `uqtwei2/PlantWild` (`plantwild.zip`, v1; licence CC BY-NC-ND 4.0)
 
-`data/meta.csv` lists every image used: file name, source, split, view (whole image or leaf crop), class label and original path or id. `data/meta_seg.csv` lists the background-removed PlantVillage images. `data/pd_dups.csv` lists PlantDoc test images that duplicate a training image. The PlantDoc-to-PlantVillage class mapping is the `MAP` dictionary in `code/prep.py`.
+`data/meta.csv` lists every image used: file name, source, split, view (whole image or leaf crop), class label and original path or id. `data/meta_seg.csv` lists the background-removed PlantVillage images. `data/pd_dups.csv` lists PlantDoc test images that duplicate a training image. `data/meta_pw.csv` lists the PlantWild test images (PlantDoc duplicates removed). The PlantDoc-to-PlantVillage class mapping is the `MAP` dictionary in `code/prep.py`.
 
 ## Reproducing
 
@@ -30,6 +31,9 @@ python code/experiments.py        # all linear-probe experiments -> results/resu
 for s in 0 1 2; do python code/ft.py $s; done   # fine-tuned MobileNetV3 reference
 python code/addft.py              # adds the fine-tuned runs and Holm correction
 python code/extra.py              # prompt-ensemble zero-shot, per-class recall, SD ranges
+python code/prep_pw.py            # PlantWild external test set -> data/meta_pw.csv
+for b in mobilenetv3 efficientnet_b0 resnet50 dinov2_s dinov2_b clip_b16 bioclip; do bash code/run_chunked.sh $b meta_pw.csv _pw; done
+python code/ext.py                # external PlantWild evaluation
 python code/maketex.py && python code/figs.py   # every number, table and figure of the paper
 ```
 

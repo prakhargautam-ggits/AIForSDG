@@ -16,8 +16,8 @@ from matplotlib.lines import Line2D
 show = [x for x in ['mobilenetv3', 'clip_b16', 'dinov2_b', 'bioclip'] if x in B]
 CC = ['#1f5fbf', '#8c6d31', '#7b2d9e', '#e08a00']
 KS = [1, 2, 4, 8, 16]
-fig, axes = plt.subplots(2, 1, figsize=(3.45, 4.3), sharex=True)
-for ax, view in zip(axes, ['whole', 'crop']):
+fig, ax0 = plt.subplots(1, 1, figsize=(3.45, 2.45)); axes = [ax0]
+for ax, view in zip(axes, ['crop']):
     for i, b in enumerate(show):
         e = R['e3'][b]; c = CC[i]
         for mode, ls, mk in [('field', ':', 'o'), ('lab+field_w', '-', 's')]:
@@ -27,11 +27,11 @@ for ax, view in zip(axes, ['whole', 'crop']):
     ax.set_xscale('log', base=2); ax.set_xticks(KS); ax.set_xticklabels(KS)
     ax.set_ylabel('accuracy (%)'); ax.set_title('PlantDoc test, whole image' if view == 'whole' else 'PlantDoc test, leaf crop', fontsize=8)
     ax.grid(alpha=0.25, lw=0.4)
-axes[1].set_xlabel('labelled field images per class (k)')
+axes[-1].set_xlabel('labelled field images per class (k)')
 h1 = [Line2D([], [], color=CC[i], lw=2) for i in range(len(show))]
 h2 = [Line2D([], [], color='k', ls=':', marker='o', ms=3), Line2D([], [], color='k', ls='-', marker='s', ms=3), Line2D([], [], color='k', ls='-.', lw=0.8)]
 fig.legend(h1 + h2, [NAMES[b] for b in show] + ['field only', 'PV + field (weighted)', 'PV only (k = 0)'],
-           loc='lower center', ncol=2, fontsize=6.5, frameon=False, bbox_to_anchor=(0.5, -0.13))
+           loc='lower center', ncol=2, fontsize=6.2, frameon=False, bbox_to_anchor=(0.5, -0.27))
 fig.tight_layout(); fig.savefig(f'{ROOT}/paper/fig_fewshot.pdf', bbox_inches='tight'); fig.savefig(f'{ROOT}/paper/fig_fewshot.png', dpi=200, bbox_inches='tight')
 
 # Fig 2: lab accuracy vs field accuracy (crop) with latency as marker size
@@ -54,7 +54,7 @@ if 'perclass' in R:
         d = d.replace('Cercospora_leaf_spot Gray_leaf_spot', 'gray leaf spot').replace('Tomato_Yellow_Leaf_Curl_Virus', 'yellow leaf curl').replace('Tomato_mosaic_virus', 'mosaic virus').replace('_', ' ').strip().lower()
         return f'{a}: {d}'
     order = np.argsort(lab)
-    fig, ax = plt.subplots(figsize=(3.45, 2.95))
+    fig, ax = plt.subplots(figsize=(3.45, 2.6))
     yy = np.arange(len(order))
     for j, i in enumerate(order):
         ax.plot([lab[i], fld[i]], [j, j], color='0.75', lw=0.8, zorder=1)
@@ -64,7 +64,7 @@ if 'perclass' in R:
     lo, hi = 100 * (cen - half), 100 * (cen + half)
     ax.errorbar(fld[order], yy, xerr=[fld[order] - lo[order], hi[order] - fld[order]], fmt='none', ecolor='#e08a00', alpha=0.45, lw=0.7, capsize=1, zorder=1)
     ax.scatter(fld[order], yy, s=12, color='#e08a00', marker='s', label='all PlantDoc training images', zorder=2)
-    ax.set_yticks(yy); ax.set_yticklabels([pretty(pc['classes'][i]) + f" ({pc['n_test'][i]})" for i in order], fontsize=4.7)
+    ax.set_yticks(yy); ax.set_yticklabels([pretty(pc['classes'][i]) + f" ({pc['n_test'][i]})" for i in order], fontsize=4.4)
     ax.set_ylim(-0.7, len(order) - 0.3)
     ax.set_xlabel('recall on whole field images (%)'); ax.set_xlim(-3, 103); ax.grid(axis='x', alpha=0.25, lw=0.4)
     ax.legend(fontsize=6, loc='lower center', bbox_to_anchor=(0.4, 1.0), ncol=2, frameon=False)

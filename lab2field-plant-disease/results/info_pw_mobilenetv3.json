@@ -1,0 +1,1 @@
+{"backbone": "mobilenetv3", "dim": 1280, "params_M": 4.2, "latency_ms": 16.4, "total_s": 26}
